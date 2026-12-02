@@ -1,5 +1,7 @@
 # 有限路径填充支配染色的阈值与最小阶
 
+复现包 v1.0.0 已在 Zenodo 归档，版本 DOI 为 `10.5281/zenodo.24741836`。[Zenodo 归档](https://doi.org/10.5281/zenodo.24741836) · [GitHub Release](https://github.com/111jc/packing-domatic-path-threshold/releases/tag/v1.0.0)
+
 [中文阅读稿](paper/zh.pdf) · [英文阅读稿](paper/en.pdf) · [本次运行日志](review/run.log)
 
 阈值为 12。k 从 7 到 11 时，首次达到等号的路径阶数依次为 12、14、27、32、35。
