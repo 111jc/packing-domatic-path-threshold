@@ -1,0 +1,21 @@
+\usepackage[a4paper,top=23mm,bottom=24mm,left=27mm,right=27mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}}%
+  {\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\newcommand{\chik}{\chi_{\rho,k}}
+\newcommand{\PP}{P_n}
+\newcommand{\ord}{m}
+\newcommand{\prfid}[1]{\texttt{\detokenize{#1}}}
+\newtheoremstyle{pathresult}{8pt}{6pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{pathresult}
+\hypersetup{pdfauthor={梁家聪 (Jiacong Liang)},pdfsubject={Packing domatic colorings of finite paths}}

@@ -1,0 +1,6 @@
+name = "path-threshold"
+version = "1.0.0"
+defaultTargets = ["PathThreshold"]
+
+[[lean_lib]]
+name = "PathThreshold"

@@ -1,0 +1,5 @@
+[
+  {"args":["python","scripts/verify.py"]},
+  {"args":["python","priority/check_evidence.py"]},
+  {"args":["python","../checks/printed_table.py"]}
+]

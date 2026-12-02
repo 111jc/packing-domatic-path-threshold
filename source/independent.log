@@ -1,0 +1,13 @@
+k  attained order  excluded orders  search nodes
+ 1              1                0             0
+ 2              2                0             0
+ 3              3                0             0
+ 4              5                1             1
+ 5              8                3             9
+ 6             10                4            20
+ 7             12                5            43
+ 8             14                6            90
+ 9             27               18         12357
+10             32               22         49050
+11             35               24         88448
+PASS: 11 explicit partitions, 83 shorter paths, one universal 18-site obstruction (8974 search nodes).

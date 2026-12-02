@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\input{style}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wordheading}{Labels in path order}
+\hypersetup{pdftitle={The first palette threshold for packing domatic colorings of paths}}
+\title{\bfseries The first palette threshold for packing\\ domatic colorings of paths}
+\author{Jiacong Liang\quad 梁家聪}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the least positive integer \(k\) for which every path on at least \(k\)
+vertices needs more than \(k\) colors in a packing \(k\)-domatic coloring. The
+answer is \(12\), resolving Problem 1 of Brešar, Ferme and Hu. Their upper bound
+on the threshold is sharp by explicit colorings and partitions for \(7\le k\le11\).
+We also determine the first order at which equality is attained for each of these
+five values. The orders are \(12,14,27,32,35\), respectively. The constructions can be checked
+as pairs of words. The minimality certificates use endpoint constraints and
+local coverage counts, with the resulting contradictions checked by the Lean kernel.
+\end{abstract}
+\noindent\textit{Keywords.} Packing coloring, broadcast domination, finite paths, certified computation.\\
+\textit{2020 Mathematics Subject Classification.} 05C15, 05C69.
+
+\section{The threshold and the first attaining orders}
+Write \(P_n\) for the path on \(\{0,\ldots,n-1\}\), with distance \(|i-j|\).
+A packing \(k\)-domatic coloring with palette \([t]=\{1,\ldots,t\}\) consists of
+two functions \(r:V(P_n)\to[t]\) and \(g:V(P_n)\to[k]\). Equal radii \(r(i)=r(j)=c\)
+at distinct sites require \(|i-j|>c\). For every site \(x\) and every class \(b\),
+some \(i\) satisfies \(g(i)=b\) and \(|i-x|\le r(i)\). Thus one partition must
+work simultaneously at all sites. Let \(\chik(P_n)\) be the least such \(t\).
+Assigning distinct radii at least \(n\) and partitioning the vertices into
+\(k\) nonempty classes proves existence for \(n\ge k\ge1\).
+
+Brešar, Ferme and Hu introduced this invariant and proved
+\(\chik(P_n)>k\) for \(n\ge k\ge12\). They placed the least such universal
+class count between \(7\) and \(12\) \cite[Theorem 3.5 and Problem 1]{bfh}.
+For \(k\ge1\) put
+\[
+ \ord(k)=\min\{n\ge k:\chik(P_n)=k\},
+\]
+with value \(\infty\) for the empty set.
+
+\begin{theorem}\label{th:jump}
+The least positive \(k\) for which \(\chik(P_n)>k\) for every \(n\ge k\) is \(12\).
+\end{theorem}
+\begin{theorem}\label{th:orders}
+The finite values of \(\ord(k)\) are as follows.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+k      &1&2&3&4&5&6&7&8&9&10&11\\ \hline
+\ord(k)&1&2&3&5&8&10&12&14&27&32&35 .
+\end{array}
+\]
+For \(k\ge12\), \(\ord(k)=\infty\) by \cite[Theorem 3.5]{bfh}.
+\end{theorem}
+
+\newpage
+\section{Constructions and a proof of the threshold}
+At an endpoint \(e\), the transmitters of radius \(c\) that reach \(e\) lie
+in an interval of diameter at most \(c\). Packing permits at most one of them.
+Each of the \(k\) classes supplies a transmitter, so \(t\ge k\).
+When \(t=k\), each radius occurs exactly once among the transmitters
+reaching that endpoint. This is the endpoint argument of \cite[Lemma 3.1 and Theorem 3.5]{bfh}.
+
+The following two words in each row certify equality. The first gives the
+radii \(r\), the second the classes \(g\), and the leftmost symbol describes
+vertex \(0\). Letters \(\mathtt A,\mathtt B\) denote \(10,11\).
+\input{witness-table}
+
+Two short checks suffice for each row. First, the gaps between consecutive
+occurrences of a radius \(c\) must exceed \(c\). Second, for each fixed label
+\(b\), the union of the integer intervals
+\[
+ [\max(0,i-r(i)),\,\min(n-1,i+r(i))],\qquad g(i)=b ,
+\]
+must contain every integer from \(0\) to \(n-1\). Adjacent integer intervals
+may meet with a one-unit step. For example, class \(1\) in the last row
+has centers \(1,12,27\) and covers \([0,2]\), \([3,21]\), \([20,34]\).
+The supplied proof checks both conditions for all rows and classes.
+
+\begin{proof}[Proof of Theorem \ref{th:jump}]
+Each \(1\le k\le11\) has an equality example in the table. At \(k=12\)
+the strict inequality holds at every order by \cite[Theorem 3.5]{bfh}.
+These are exactly the two quantifiers in the claim. Section 3 also gives
+a separate finite certificate for the universal \(k=12\) step.
+\end{proof}
+
+\newpage
+\section{Excluding shorter paths}
+Suppose a solution with \(t=k\) exists and retain its radius word. At each
+target \(x\) at least \(k\) different sites must reach \(x\). This necessary
+condition allows an exclusion test using the radii alone. Existence at the
+reported orders uses the explicit common partitions on the preceding page.
+
+Take a window \(W=\{0,\ldots,w-1\}\). In a full-path instance \(w=n\).
+For each \(i\in W\) and \(1\le c\le k\) let \(X_{i,c}\) mean \(r(i)=c\).
+Impose one radius at each real site, forbid two copies of \(c\) at distance
+at most \(c\), and for each endpoint \(e\) and each \(c\) impose
+\[
+                \bigvee_{\substack{i\in W\\ |i-e|\le c}} X_{i,c}.
+\]
+The last condition follows from endpoint saturation. To enforce the coverage
+count at \(x\), set \(b_x=\#\{i\in W:|i-x|\le1\}\), and list
+\(F_x=\{i\in W:2\le|i-x|\le k\}\) in increasing order. At least
+\((k-b_x)_+=\max(0,k-b_x)\) members of \(F_x\) must reach \(x\).
+
+Counting at both endpoints gives an order bound. For any \(0\le a\le k\)
+with \(2a+1<n\), the right endpoint receives each radius \(1,\ldots,a\).
+None of these \(a\) sites reaches the left endpoint, since the endpoints are
+\(n-1>2a\) apart. Adding the \(k\) transmitters at the left gives \(n\ge k+a\).
+This implies \(2k\le n+3\). If \(n+3<2k\), the choice \(a=n-k+1\)
+would give \(n\ge n+1\). For \(k=9\) this bound gives only \(n\ge15\),
+whereas the exact first order is \(27\).
+
+For \(i\in F_x\), write \(G_i\) for \(|i-x|\le r(i)\), with \(x\) fixed.
+It implies \(\bigvee_{c=|i-x|}^{k}X_{i,c}\). Let \(S_{p,s}\) mean that at
+least \(s\) of the first \(p\) members of \(F_x\) reach \(x\).
+Require \(S_{|F_x|,(k-b_x)_+}\) and exclude \(S_{p,s}\) when \(s>p\).
+If \(i\) is the \(p\)th member and \(p,s\ge1\), use
+\begin{align*}
+ S_{p,s}&\ \Longrightarrow\ S_{p-1,s}\ \vee\ G_i,\\
+ S_{p,s}&\ \Longrightarrow\ S_{p-1,s}\ \vee\ S_{p-1,s-1}.
+\end{align*}
+Indeed, if the first \(p-1\) entries fall short, the last entry contributes one
+and the previous count is at least \(s-1\). For \(s=1\) the second line is
+automatic. Every genuine solution satisfies all clauses retained in this
+test, so a contradiction proves impossibility.
+
+\begin{proof}[Proof of the finite part of Theorem \ref{th:orders}]
+For each \(k\) in the table, the full-path instances cover
+\(k\le n<\ord(k)\), taking the displayed value as the proposed first order.
+The numbers of instances, in order of increasing \(k\), are
+\[
+                 0,\ 0,\ 0,\ 1,\ 3,\ 4,\ 5,\ 6,\ 18,\ 22,\ 24 .
+\]
+All 83 have checked contradictions. Together with the endpoint lower
+bound and the 11 attained upper bounds, this proves the table.
+\end{proof}
+
+For a direct check at \(k=12\), retain only sites \(0,\ldots,17\). A missing
+site beyond the end of a short path has radius zero. Use the endpoint condition
+at \(0\) and the coverage conditions at \(3,5\). All possible transmitters
+for these three sites lie in the window, since \(5+12=17\). The first
+12 sites are real for every \(n\ge12\). Allowing each later site to be absent
+gives a single necessary system, which also has a checked contradiction.
+
+\newpage
+\section{Verification and scope}
+CaDiCaL 2.1.2 produced LRAT traces in reverse unit propagation mode
+\cite{cad,lrat}. The trace processor discards clauses unused by the final
+contradiction. Each remaining input clause is instantiated from a theorem
+about a path window. For a learned clause, its literals are assumed false.
+Earlier clauses then force the listed units until a clause has all its literals
+false. Discharging the assumptions proves the learned clause. The last clause
+is empty. Across the 84 instances the retained derivations use 40,662 input
+clauses, 16,681 derived clauses including the empty clauses, and 267,004 unit
+inferences. Counts are summed over instances.
+
+The Lean 4.19.0 development \cite{lean} starts from the two path labelings.
+It proves endpoint saturation, the projection from an actual path to a window,
+and each clause rule. The elaborator builds ordinary proof terms from the
+traces. The kernel checks these terms, the explicit partitions and the final
+minimality statements. The public declarations \prfid{PathThreshold.first_jump}
+and \prfid{PathThreshold.first_orders} use only \prfid{propext},
+\prfid{Classical.choice} and \prfid{Quot.sound}. An independent Python
+program branches on finite radius domains and propagates packing, endpoint and
+coverage constraints. It reproduces all 84 exclusions and checks the two words
+in each positive example. The archive contains the traces, human-readable
+labelings, source and reproduction commands.
+
+The increase from \(14\) to \(27\) vertices when the class count goes from
+eight to nine illustrates the distinction between the threshold in \(k\)
+and the extremal question in \(n\). The table determines the first attaining
+order. Which larger orders attain equality for each \(7\le k\le11\) remains a
+separate question. A public project has addressed Problem 2 of \cite{bfh}
+and lists Problem 1 as open \cite{tt}.
+
+\paragraph{AI declaration.}
+OpenAI Codex (GPT-6) assisted with literature screening, the choice of
+problem, mathematical derivation, computational searches, formalization,
+checking and manuscript preparation. This version was prepared for the
+named author's review.
+
+\input{references}
+\end{document}

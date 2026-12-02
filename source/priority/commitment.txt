@@ -1,0 +1,7 @@
+Author named in the manuscript: 梁家聪 (Jiacong Liang)
+Title: The first palette threshold for packing domatic colorings of paths
+Manuscript version: 1.0. Local author-review copy, dated 2 December 2026.
+The least positive k with a universal palette jump on finite paths is 12.
+First attaining orders for k=7,8,9,10,11 are 12,14,27,32,35 respectively.
+SHA-256 of the exact UTF-8 bytes of priority/research-files.sha256: 61d1d335c01db9e7daddae9c6cce56bc5311f33986115048f4ceee3cf9cba9c6
+Private random salt (hex): b0edd4aeae937e351fc7affc8e5ab56b12449096c5add7b2ec22db1fd853b1cf
